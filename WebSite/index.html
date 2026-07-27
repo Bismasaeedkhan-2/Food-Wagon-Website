@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>foodwaGon</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fffbf2;
+      --ink: #241c15;
+      --red: #ff4b3e;
+      --orange: #ff8c42;
+      --yellow: #ffc93c;
+      --green: #3fae49;
+      --line: #241c15;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Manrope', Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 44px;
+    }
+
+    .section-title span {
+      color: var(--red);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    /* ---------- sticker card (chunky border + offset shadow) ---------- */
+    .sticker {
+      background: #fff;
+      border: 3px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 6px 6px 0 var(--line);
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
+    }
+
+    .sticker:hover {
+      transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translate(-3px, -6px);
+      box-shadow: 10px 12px 0 var(--red);
+    }
+
+    .grid-perspective {
+      perspective: 1400px;
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(var(--r, 0deg));
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 5%;
+      background: var(--cream);
+      border-bottom: 3px solid var(--line);
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: var(--red);
+    }
+
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .82rem;
+      color: #7a7166;
+    }
+
+    .location b {
+      color: var(--ink);
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 2.5px solid var(--line);
+      border-radius: 24px;
+      padding: 9px 18px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .nav-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: .85rem;
+      font-family: inherit;
+    }
+
+    .login-btn {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 24px;
+      font-weight: 700;
+      font-size: .85rem;
+      box-shadow: 4px 4px 0 var(--yellow);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .login-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--yellow);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      padding: 70px 5% 110px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      background: radial-gradient(circle at 18% 20%, #ffb454 0%, #ff6b3d 45%, #ff3e3e 100%);
+      overflow: hidden;
+    }
+
+    .hero .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: .55;
+      z-index: 0;
+      pointer-events: none;
+      animation: blobDrift 12s ease-in-out infinite;
+    }
+
+    .hero .blob.b1 {
+      width: 280px;
+      height: 280px;
+      background: var(--yellow);
+      top: -60px;
+      right: 8%;
+    }
+
+    .hero .blob.b2 {
+      width: 220px;
+      height: 220px;
+      background: var(--green);
+      bottom: -60px;
+      left: 6%;
+      animation-delay: -5s;
+    }
+
+    @keyframes blobDrift {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(30px, -25px) scale(1.1);
+      }
+    }
+
+    .hero .doodle {
+      position: absolute;
+      font-size: 4.2rem;
+      opacity: .5;
+      z-index: 0;
+      animation: doodleDrift 10s ease-in-out infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.15));
+    }
+
+    .hero .d1 {
+      top: 7%;
+      left: 3%;
+      animation-delay: 0s;
+    }
+
+    .hero .d2 {
+      top: 5%;
+      left: 38%;
+      font-size: 3.4rem;
+      animation-delay: -1.5s;
+    }
+
+    .hero .d3 {
+      top: 9%;
+      right: 3%;
+      font-size: 4.6rem;
+      animation-delay: -3s;
+    }
+
+    .hero .d4 {
+      top: 46%;
+      left: 1%;
+      font-size: 3.6rem;
+      animation-delay: -4.5s;
+    }
+
+    .hero .d5 {
+      top: 38%;
+      right: 68%;
+      font-size: 3.4rem;
+      animation-delay: -6s;
+    }
+
+    .hero .d6 {
+      bottom: 7%;
+      left: 5%;
+      font-size: 3.8rem;
+      animation-delay: -2s;
+    }
+
+    .hero .d7 {
+      bottom: 4%;
+      left: 40%;
+      font-size: 3.2rem;
+      animation-delay: -7.5s;
+    }
+
+    .hero .d8 {
+      bottom: 8%;
+      right: 6%;
+      font-size: 3.8rem;
+      animation-delay: -9s;
+    }
+
+    .hero .d9 {
+      top: 40%;
+      left: 45%;
+      animation-delay: 0s;
+    }
+
+    .hero .d10 {
+      top: 85%;
+      left: 60%;
+      font-size: 3.4rem;
+      animation-delay: -1.5s;
+    }
+
+    @keyframes doodleDrift {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-18px) rotate(12deg);
+      }
+    }
+
+    .hero-text {
+      max-width: 520px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-text .eyebrow {
+      color: #fff;
+      background: var(--ink);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.3rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      color: #fff;
+      margin: 16px 0 18px;
+      text-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .hero-text>p {
+      color: #fff;
+      opacity: .95;
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      font-weight: 600;
+    }
+
+    .order-box {
+      padding: 18px;
+      max-width: 480px;
+    }
+
+    .order-tabs {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 14px;
+      font-size: .85rem;
+      font-weight: 800;
+      color: #a99b86;
+    }
+
+    .order-tabs .active {
+      color: var(--red);
+    }
+
+    .order-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .order-row input {
+      flex: 1;
+      border: 2.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: .85rem;
+      outline: none;
+    }
+
+    .order-row button {
+      background: var(--green);
+      color: #fff;
+      border: 2.5px solid var(--line);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--line);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .order-row button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--line);
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      width: 600px;
+      height: 400px;
+      flex-shrink: 0;
+      animation: fadeUp .8s ease .15s both;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border: 6px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      animation: blobMorph 9s ease-in-out infinite, floatY 5s ease-in-out infinite;
+    }
+
+    @keyframes blobMorph {
+
+      0%,
+      100% {
+        border-radius: 63% 37% 54% 46% / 43% 37% 63% 57%;
+      }
+
+      25% {
+        border-radius: 42% 58% 63% 37% / 56% 44% 56% 44%;
+      }
+
+      50% {
+        border-radius: 58% 42% 37% 63% / 44% 63% 37% 56%;
+      }
+
+      75% {
+        border-radius: 37% 63% 46% 54% / 63% 56% 44% 37%;
+      }
+    }
+
+    @keyframes floatY {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+
+    .float-badge {
+      position: absolute;
+      background: #fff;
+      border: 3px solid var(--line);
+      border-radius: 16px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: .8rem;
+      box-shadow: 4px 4px 0 var(--line);
+      animation: bob 3.4s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    .badge-1 {
+      --r: -8deg;
+      top: -10px;
+      left: -40px;
+      animation-delay: 0s;
+    }
+
+    .badge-2 {
+      --r: 6deg;
+      bottom: 30px;
+      right: -50px;
+      animation-delay: .6s;
+      color: var(--red);
+    }
+
+    .badge-3 {
+      --r: -5deg;
+      bottom: -20px;
+      left: 20px;
+      animation-delay: 1.2s;
+    }
+
+
+    /* ================= DEALS STRIP ================= */
+    .deals {
+      padding: 60px 5% 70px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+    }
+
+    .deal-card {
+      overflow: hidden;
+    }
+
+    .deal-img {
+      position: relative;
+      height: 150px;
+      overflow: hidden;
+      border-radius: 18px 18px 0 0;
+      border-bottom: 3px solid var(--line);
+    }
+
+    .deal-img:hover img {
+      transform: scale(1.08);
+    }
+
+    .deal-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: .78rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 2px solid var(--line);
+    }
+
+    .deal-info {
+      padding: 16px 18px 20px;
+    }
+
+    .deal-info h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .deal-tag {
+      display: inline-block;
+      background: #ffeede;
+      color: var(--orange);
+      font-size: .74rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* ================= HOW IT WORKS ================= */
+    .how {
+      padding: 70px 5%;
+      text-align: center;
+      background: #fff2df;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 34px;
+    }
+
+    .how-icon {
+      width: 66px;
+      height: 66px;
+      background: var(--red);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 16px;
+      border: 3px solid var(--line);
+      box-shadow: 4px 4px 0 var(--line);
+      transition: transform .3s ease;
+    }
+
+    .how-grid>div:hover .how-icon {
+      transform: rotate(-8deg) translate(-2px, -2px);
+    }
+
+    .how-grid h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .how-grid p {
+      font-size: .85rem;
+      color: #8a7d6c;
+      line-height: 1.5;
+    }
+
+    /* ================= POPULAR ITEMS ================= */
+    .popular {
+      padding: 70px 5%;
+    }
+
+    .scroll-row {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      padding: 10px 4px 16px;
+      scroll-snap-type: x proximity;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .scroll-row::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 10px;
+    }
+
+    .item-card {
+      min-width: 180px;
+      scroll-snap-align: start;
+      text-align: center;
+      padding: 14px;
+    }
+
+    .item-img {
+      height: 150px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 2px solid var(--line);
+    }
+
+    .item-img:hover img {
+      transform: scale(1.08);
+    }
+
+    .item-card h3 {
+      font-size: .95rem;
+      margin-bottom: 4px;
+      font-family: 'Manrope';
+      font-weight: 800;
+    }
+
+    .item-card .price {
+      color: var(--red);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .order-now {
+      display: block;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 0;
+      border-radius: 10px;
+      font-size: .8rem;
+      font-weight: 800;
+      box-shadow: 3px 3px 0 var(--yellow);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .order-now:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--yellow);
+    }
+
+    /* ================= FEATURED RESTAURANTS ================= */
+    .restaurants {
+      padding: 70px 5%;
+      background: #fff2df;
+    }
+
+    .rest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-bottom: 44px;
+    }
+
+    .rest-card {
+      overflow: hidden;
+    }
+
+    .rest-img {
+      position: relative;
+      height: 150px;
+      overflow: hidden;
+      border-radius: 18px 18px 0 0;
+      border-bottom: 3px solid var(--line);
+    }
+
+    .rest-img:hover img {
+      transform: scale(1.08);
+    }
+
+    .rest-time {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-size: .72rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 2px solid var(--line);
+    }
+
+    .rest-info {
+      padding: 16px 18px;
+      position: relative;
+    }
+
+    .rest-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid var(--line);
+      margin-top: -26px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .rest-info h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .rest-rating {
+      font-size: .8rem;
+      color: #8a7d6c;
+      margin-bottom: 8px;
+    }
+
+    .rest-status {
+      display: inline-block;
+      font-size: .74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .status-open {
+      background: #e4f6e4;
+      color: var(--green);
+    }
+
+    .status-tomorrow {
+      background: #ffeede;
+      color: var(--orange);
+    }
+
+    .view-all {
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+      background: var(--red);
+      color: #fff;
+      padding: 13px 36px;
+      border-radius: 24px;
+      font-weight: 800;
+      font-size: .9rem;
+      border: 3px solid var(--line);
+      box-shadow: 5px 5px 0 var(--line);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .view-all:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--line);
+    }
+
+    /* ================= SEARCH BY FOOD ================= */
+    .categories {
+      padding: 70px 5%;
+    }
+
+    .cat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .cat-head .section-title {
+      margin-bottom: 0;
+    }
+
+    .cat-head a {
+      color: var(--red);
+      font-weight: 800;
+      font-size: .85rem;
+    }
+
+    .cat-row {
+      display: flex;
+      gap: 30px;
+      overflow-x: auto;
+      padding: 6px;
+    }
+
+    .cat-item {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .cat-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 10px;
+      border: 3px solid var(--line);
+      box-shadow: 4px 4px 0 var(--line);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .cat-item:hover .cat-circle {
+      transform: translate(-3px, -4px);
+      box-shadow: 7px 7px 0 var(--yellow);
+    }
+
+    .cat-circle:hover img {
+      transform: scale(1.1);
+    }
+
+    .cat-item p {
+      font-size: .85rem;
+      font-weight: 800;
+    }
+
+    /* ================= FEATURE STRIP ================= */
+    .feature-strip {
+      padding: 0 5% 70px;
+    }
+
+    .feature-box {
+      padding: 34px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 24px;
+      background: var(--yellow);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .feature-item .ico {
+      width: 52px;
+      height: 52px;
+      background: #fff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      border: 3px solid var(--line);
+      transition: transform .3s ease;
+    }
+
+    .feature-item:hover .ico {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .feature-item h4 {
+      font-size: .95rem;
+      font-family: 'Manrope';
+      font-weight: 800;
+    }
+
+    /* ================= APP PROMO ================= */
+    .app-promo {
+      position: relative;
+      padding: 80px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 70px;
+      flex-wrap: wrap;
+      background: var(--green);
+      overflow: hidden;
+    }
+
+    .phones {
+      display: flex;
+      position: relative;
+      height: 280px;
+      width: 220px;
+      z-index: 2;
+    }
+
+    .phone {
+      position: absolute;
+      width: 130px;
+      height: 260px;
+      border-radius: 22px;
+      border: 5px solid var(--ink);
+      overflow: hidden;
+      background: #111;
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+      transition: transform .4s ease;
+    }
+
+    .phone.back {
+      left: 0;
+      top: 10px;
+      transform: rotate(-8deg);
+    }
+
+    .phone.front {
+      left: 70px;
+      top: -10px;
+      transform: rotate(5deg);
+    }
+
+    .phones:hover .phone.back {
+      transform: rotate(-14deg) translateX(-10px);
+    }
+
+    .phones:hover .phone.front {
+      transform: rotate(10deg) translateX(10px);
+    }
+
+    .app-text {
+      max-width: 420px;
+      color: #fff;
+    }
+
+    .app-text .eyebrow {
+      color: var(--ink);
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .app-text h2 {
+      font-size: 1.9rem;
+      margin: 14px 0;
+    }
+
+    .app-text p {
+      opacity: .95;
+      margin-bottom: 24px;
+      font-size: .95rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .store-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .store-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: .8rem;
+      font-weight: 800;
+      box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.4);
+      transition: transform .2s ease;
+    }
+
+    .store-badge:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    /* ================= BEST DEALS ================= */
+    .best-deal {
+      display: flex;
+      align-items: center;
+      gap: 54px;
+      padding: 70px 5%;
+      flex-wrap: wrap;
+    }
+
+    .best-deal.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .bd-img {
+      flex: 1 1 280px;
+      min-width: 0;
+      max-width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid var(--line);
+      box-shadow: 8px 8px 0 var(--line);
+    }
+
+    .bd-img:hover img {
+      transform: scale(1.06);
+    }
+
+    .bd-text {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .bd-text h2 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .bd-text h2 span {
+      color: var(--red);
+    }
+
+    .bd-text p {
+      color: #8a7d6c;
+      margin-bottom: 26px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .proceed-btn {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: .85rem;
+      border: 3px solid var(--line);
+      box-shadow: 5px 5px 0 var(--line);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .proceed-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--line);
+    }
+
+    /* ================= CTA BANNER ================= */
+    .cta-banner {
+      position: relative;
+      padding: 90px 5%;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cta-banner .bg-img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .cta-banner .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(255, 75, 62, 0.92), rgba(255, 201, 60, 0.9));
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .cta-content h2 {
+      font-size: 2.1rem;
+      margin-bottom: 24px;
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .cta-content .proceed-btn {
+      background: #fff;
+      color: var(--red);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--ink);
+      color: #d8cfc2;
+      padding-top: 50px;
+    }
+
+    .foot-top {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #3a3025;
+    }
+
+    .foot-top h4 {
+      color: #fff;
+      font-size: .95rem;
+      margin-bottom: 16px;
+    }
+
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px 20px;
+    }
+
+    .cities-grid p {
+      font-size: .82rem;
+      color: #a89b89;
+    }
+
+    .foot-col p {
+      font-size: .85rem;
+      margin-bottom: 10px;
+      color: #a89b89;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .social-row .s-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #3a3025;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      transition: background .3s ease, transform .25s ease;
+    }
+
+    .social-row .s-ico:hover {
+      background: var(--red);
+      transform: translateY(-3px);
+    }
+
+    .newsletter {
+      margin-top: 18px;
+    }
+
+    .newsletter p {
+      font-size: .85rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .news-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .news-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: .8rem;
+      border: none;
+    }
+
+    .news-row button {
+      background: var(--yellow);
+      color: var(--ink);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: .8rem;
+      cursor: pointer;
+      transition: filter .25s ease;
+    }
+
+    .news-row button:hover {
+      filter: brightness(1.08);
+    }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 5%;
+      font-size: .78rem;
+      color: #8a7d6c;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media(max-width:860px) {
+      .foot-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hero-visual {
+        width: 260px;
+        height: 260px;
+      }
+
+      .float-badge {
+        position: static;
+        display: inline-block;
+        margin: 6px;
+        animation: none;
+      }
+
+      .best-deal,
+      .best-deal.reverse {
+        flex-direction: column;
+      }
+
+      .sticker:hover {
+        transform: translate(-2px, -4px);
+      }
+    }
+
+    @media(max-width:520px) {
+      .foot-top {
+        grid-template-columns: 1fr;
+      }
+
+      .cities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <div class="navbar">
+    <div class="logo">🛵 food<span>waGon</span></div>
+    <div class="location">📍 Deliver to: <b>Mirpur 1 Bus Stand, Dhaka</b></div>
+    <div class="nav-search">🔍 <input type="text" placeholder="Search food"></div>
+    <a class="login-btn">Login</a>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="doodle d1">🍕</div>
+    <div class="doodle d2">🌮</div>
+    <div class="doodle d3">🍔</div>
+    <div class="doodle d4">🥤</div>
+    <div class="doodle d5">🍟</div>
+    <div class="doodle d6">🍩</div>
+    <div class="doodle d7">🧁</div>
+    <div class="doodle d8">🍗</div>
+    <div class="doodle d9">🍕</div>
+    <div class="doodle d10">🌮</div>
+    <div class="hero-text">
+      <span class="eyebrow">🔥 #1 FOOD APP THIS SEM</span>
+      <h1>Cravings?<br>Handled.</h1>
+      <p>Order in seconds, track it live, eat like royalty.</p>
+      <div class="order-box sticker">
+        <div class="order-tabs">
+          <span class="active">🚚 Delivery</span>
+          <span>🏍️ Pickup</span>
+        </div>
+        <div class="order-row">
+          <input type="text" placeholder="Enter your address">
+          <button>Find Food</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image"><img src="img/heroimg.jpg" alt="Food bowl"></div>
+      <div class="float-badge badge-1">🔥 30% OFF Today</div>
+      <div class="float-badge badge-2">⏱️ 20 Min Delivery</div>
+      <div class="float-badge badge-3">⭐ 4.9 (2k+ orders)</div>
+    </div>
+  </div>
+
+  <!-- ================= DEALS STRIP ================= -->
+  <div class="deals grid-perspective">
+    <div class="deal-card sticker">
+      <div class="deal-img"><img src="img/foods in.jpg" alt="Salad bowl"><span class="deal-badge">15% OFF</span></div>
+      <div class="deal-info">
+        <h3>Foods INN </h3><span class="deal-tag">6 days left</span>
+      </div>
+    </div>
+    <div class="deal-card sticker">
+      <div class="deal-img"><img src="img/Ocean food1.jpg" alt="Guacamole"><span class="deal-badge">10% OFF</span></div>
+      <div class="deal-info">
+        <h3>Oyster Bay</h3><span class="deal-tag">6 days left</span>
+      </div>
+    </div>
+    <div class="deal-card sticker">
+      <div class="deal-img"><img src="img/KFC2.jpg" alt="Soup bowl"><span class="deal-badge">25% OFF</span></div>
+      <div class="deal-info">
+        <h3>KFC </h3><span class="deal-tag">6 days left</span>
+      </div>
+    </div>
+    <div class="deal-card sticker">
+      <div class="deal-img"><img src="img/Chinees.jpg" alt="Dessert bowl"><span class="deal-badge">20% OFF</span></div>
+      <div class="deal-info">
+        <h3>Chinese Lanzhou Lamian</h3><span class="deal-tag">6 days left</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <div class="how">
+    <h2 class="section-title">How does it <span>work</span></h2>
+    <div class="how-grid">
+      <div>
+        <div class="how-icon">📍</div>
+        <h3>Select location</h3>
+        <p>Pin the spot, we'll find the fastest route</p>
+      </div>
+      <div>
+        <div class="how-icon">🛒</div>
+        <h3>Choose order</h3>
+        <p>Hundreds of menus, pick your fave</p>
+      </div>
+      <div>
+        <div class="how-icon">💳</div>
+        <h3>Pay advanced</h3>
+        <p>Quick, safe, zero hassle</p>
+      </div>
+      <div>
+        <div class="how-icon">🍽️</div>
+        <h3>Enjoy meals</h3>
+        <p>Fresh, hot, straight to your door</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= POPULAR ITEMS ================= -->
+  <div class="popular">
+    <h2 class="section-title" style="text-align:center;">Popular <span>right now</span></h2>
+    <div class="scroll-row grid-perspective">
+      <div class="item-card sticker">
+        <div class="item-img"><img src="img/cheese-burger.png" alt="Cheese burger"></div>
+        <h3>Cheese Burger</h3>
+        <p class="price">$3.88</p><a class="order-now">Order now</a>
+      </div>
+      <div class="item-card sticker">
+        <div class="item-img"><img src="img/toffes-cake.png" alt="Toffe cake"></div>
+        <h3>Toffe's Cake</h3>
+        <p class="price">$4.00</p><a class="order-now">Order now</a>
+      </div>
+      <div class="item-card sticker">
+        <div class="item-img"><img src="img/sushi.jpg" alt="Dancake"></div>
+        <h3>Sushi</h3>
+        <p class="price">$1.99</p><a class="order-now">Order now</a>
+      </div>
+      <div class="item-card sticker">
+        <div class="item-img"><img src="img/sharwama.jpg" alt="Dancake"></div>
+        <h3>Sharwama</h3>
+        <p class="price">$3.99</p><a class="order-now">Order now</a>
+      </div>
+      <div class="item-card sticker">
+        <div class="item-img"><img src="img/dancake.png" alt="Dancake"></div>
+        <h3>Dancake</h3>
+        <p class="price">$2.99</p><a class="order-now">Order now</a>
+      </div>
+      <div class="item-card sticker">
+        <div class="item-img"><img src="img/crispy-sandwitch.png" alt="Crispy sandwich"></div>
+        <h3>Crispy Sandwich</h3>
+        <p class="price">$3.00</p><a class="order-now">Order now</a>
+      </div>
+      <div class="item-card sticker">
+        <div class="item-img"><img src="img/thai-soup.png" alt="Thai soup"></div>
+        <h3>Thai Soup</h3>
+        <p class="price">$2.79</p><a class="order-now">Order now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FEATURED RESTAURANTS ================= -->
+  <div class="restaurants">
+    <h2 class="section-title" style="text-align:center;">Featured <span>Restaurants</span></h2>
+    <div class="rest-grid grid-perspective">
+      <div class="rest-card sticker">
+        <div class="rest-img"><img src="img/food-world.png" alt="Food world"><span class="rest-time">🕒 Fast</span>
+        </div>
+        <div class="rest-info">
+          <div class="rest-logo"><img src="img/food-world-logo.png" alt="logo"></div>
+          <h3>Food World</h3>
+          <p class="rest-rating">⭐ 4.5</p><span class="rest-status status-tomorrow">Opens Tomorrow</span>
+        </div>
+      </div>
+      <div class="rest-card sticker">
+        <div class="rest-img"><img src="img/pizza.png" alt="Pizza hub"><span class="rest-time">🕒 Fast</span></div>
+        <div class="rest-info">
+          <div class="rest-logo"><img src="img/pizzahub-logo.png" alt="logo"></div>
+          <h3>Pizza Hub</h3>
+          <p class="rest-rating">⭐ 4.6</p><span class="rest-status status-tomorrow">Opens Tomorrow</span>
+        </div>
+      </div>
+      <div class="rest-card sticker">
+        <div class="rest-img"><img src="img/donuts-hut.png" alt="Donuts hut"><span class="rest-time">🕒 Fast</span>
+        </div>
+        <div class="rest-info">
+          <div class="rest-logo"><img src="img/donut-hut-logo.png" alt="logo"></div>
+          <h3>Donuts Hut</h3>
+          <p class="rest-rating">⭐ 4.3</p><span class="rest-status status-open">Open Now</span>
+        </div>
+      </div>
+      <div class="rest-card sticker">
+        <div class="rest-img"><img src="img/kababjee.jpg" alt="Donuts hut 2"><span class="rest-time">🕒 Fast</span>
+        </div>
+        <div class="rest-info">
+          <div class="rest-logo"><img src="img/kababjee-logo.png" alt="logo"></div>
+          <h3>Kababjees</h3>
+          <p class="rest-rating">⭐ 4.3</p><span class="rest-status status-open">Open Now</span>
+        </div>
+      </div>
+      <div class="rest-card sticker">
+        <div class="rest-img"><img src="img/ruby-tuesday.png" alt="Ruby tuesday"><span class="rest-time">🕒 Fast</span>
+        </div>
+        <div class="rest-info">
+          <div class="rest-logo"><img src="img/ruby-tuesday-logo.png" alt="logo"></div>
+          <h3>Ruby Tuesday</h3>
+          <p class="rest-rating">⭐ 4.4</p><span class="rest-status status-open">Open Now</span>
+        </div>
+      </div>
+      <div class="rest-card sticker">
+        <div class="rest-img"><img src="img/KFC3.jpg" alt="Kuakata fried chicken"><span class="rest-time">🕒 Fast</span>
+        </div>
+        <div class="rest-info">
+          <div class="rest-logo"><img src="img/kuakata-logo.png" alt="logo"></div>
+          <h3>Kuakata Fried Chicken</h3>
+          <p class="rest-rating">⭐ 4.2</p><span class="rest-status status-open">Open Now</span>
+        </div>
+      </div>
+      <div class="rest-card sticker">
+        <div class="rest-img"><img src="img/red-square.png" alt="Pasta place"><span class="rest-time">🕒 Fast</span>
+        </div>
+        <div class="rest-info">
+          <div class="rest-logo"><img src="img/red-square-logo.png" alt="logo"></div>
+          <h3>Red-square</h3>
+          <p class="rest-rating">⭐ 4.2</p><span class="rest-status status-open">Open Now</span>
+        </div>
+      </div>
+      <div class="rest-card sticker">
+        <div class="rest-img"><img src="img/Tacobell.jpg" alt="Taco bell"><span class="rest-time">🕒 Fast</span></div>
+        <div class="rest-info">
+          <div class="rest-logo"><img src="img/taco-bell-logo.png" alt="logo"></div>
+          <h3>Taco Bell</h3>
+          <p class="rest-rating">⭐ 4.1</p><span class="rest-status status-open">Open Now</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="view-all">View All</a>
+  </div>
+
+  <!-- ================= SEARCH BY FOOD ================= -->
+  <div class="categories">
+    <div class="cat-head">
+      <h2 class="section-title">Search by <span>Food</span></h2>
+      <a href="#">View All →</a>
+    </div>
+    <div class="cat-row">
+      <div class="cat-item">
+        <div class="cat-circle"><img src="img/search-pizza.png" alt="pizza"></div>
+        <p>Pizza</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-circle"><img src="img/burger.png" alt="burger"></div>
+        <p>Burger</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-circle"><img src="img/noodles.png" alt="noodles"></div>
+        <p>Noodles</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-circle"><img src="img/sub-sandwich.png" alt="sandwich"></div>
+        <p>Sub-sandwiches</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-circle"><img src="img/chowmein.png" alt="chowmein"></div>
+        <p>Chowmein</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-circle"><img src="img/steak.png" alt="steak"></div>
+        <p>Steak</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FEATURE STRIP ================= -->
+  <div class="feature-strip">
+    <div class="feature-box sticker">
+      <div class="feature-item">
+        <div class="ico">🏷️</div>
+        <h4>Daily<br>Discounts</h4>
+      </div>
+      <div class="feature-item">
+        <div class="ico">📍</div>
+        <h4>Live<br>Tracking</h4>
+      </div>
+      <div class="feature-item">
+        <div class="ico">⏱️</div>
+        <h4>Quick<br>Delivery</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APP PROMO ================= -->
+  <div class="app-promo">
+    <div class="phones">
+      <div class="phone back"><img src="img/promo2.jpg" alt="app screen"></div>
+      <div class="phone front"><img src="img/app-promo.png" alt="app screen"></div>
+    </div>
+    <div class="app-text">
+      <span class="eyebrow">📲 GET THE APP</span>
+      <h2>Install the app</h2>
+      <p>It's never been easier to order food. Best discounts, zero effort.</p>
+      <div class="store-badges">
+        <span class="store-badge">🍎 App Store</span>
+        <span class="store-badge">▶️ Google Play</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BEST DEALS ================= -->
+  <div class="best-deal">
+    <div class="bd-img"><img src="img/Crisp sandwich.jpg" alt="Crispy sandwiches"></div>
+    <div class="bd-text">
+      <span class="eyebrow">TRENDING NOW</span>
+      <h2>Best deals on <span>Crispy Sandwiches</span></h2>
+      <p>Enjoy the large size of sandwiches. Complete your meal with the perfect slice.</p>
+      <a class="proceed-btn">PROCEED TO ORDER →</a>
+    </div>
+  </div>
+
+  <div class="best-deal reverse">
+    <div class="bd-img"><img src="img/fried-chicken.png" alt="Fried chicken"></div>
+    <div class="bd-text">
+      <span class="eyebrow">CROWD FAVORITE</span>
+      <h2>Celebrate with <span>Fried Chicken</span></h2>
+      <p>Lip-smacking lemon chili flavor. Check out best deals for fried chicken.</p>
+      <a class="proceed-btn">PROCEED TO ORDER →</a>
+    </div>
+  </div>
+
+  <div class="best-deal">
+    <div class="bd-img"><img src="img/spicy-pizza.jpg" alt="Pizza"></div>
+    <div class="bd-text">
+      <span class="eyebrow">HOT & SPICY</span>
+      <h2>Wanna eat spicy <span>Pizza?</span></h2>
+      <p>Pair up with a friend and enjoy the hot and crispy pizza pops.</p>
+      <a class="proceed-btn">PROCEED TO ORDER →</a>
+    </div>
+  </div>
+
+  <!-- ================= CTA BANNER ================= -->
+  <div class="cta-banner">
+    <div class="bg-img"><img src="img/CTA-BANNER.jpg" alt="banner"></div>
+    <div class="overlay"></div>
+    <div class="cta-content">
+      <h2>Ready to order with the best deals?</h2>
+      <a class="proceed-btn">PROCEED TO ORDER →</a>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="foot-top">
+      <div class="foot-col">
+        <h4>Our Top Cities</h4>
+        <div class="cities-grid">
+          <p>San Francisco</p>
+          <p>Los Angeles</p>
+          <p>New York City</p>
+          <p>Miami</p>
+          <p>Washington DC</p>
+          <p>Orange County</p>
+          <p>San Diego</p>
+          <p>New York</p>
+          <p>Atlanta</p>
+          <p>East Bay</p>
+          <p>Portland</p>
+          <p>Charlotte</p>
+          <p>Long Beach</p>
+          <p>Nashville</p>
+          <p>Denver</p>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <p>About Us</p>
+        <p>Team</p>
+        <p>Careers</p>
+        <p>Blog</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <p>Help & Support</p>
+        <p>Partner with us</p>
+        <p>Ride with us</p>
+        <div class="social-row">
+          <a href="#" class="s-ico" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="s-ico" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="s-ico" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <p>Terms & Conditions</p>
+        <p>Refund & Cancellation</p>
+        <p>Privacy Policy</p>
+        <div class="newsletter">
+          <p>Get exclusive offers</p>
+          <div class="news-row">
+            <input type="email" placeholder="Enter Email" required>
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>All rights reserved © Bisma Khan, 2026</p>
+      <p>Made with 🧡 by foodwaGon</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
